@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nathaniel Edon — Finance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --ink: #0c1a26;
+    --panel: #142838;
+    --panel-hi: #1a3247;
+    --paper: #ece7da;
+    --paper-dim: #b9b6ab;
+    --gold: #c8a05c;
+    --gold-dim: #9c8058;
+    --green: #7fa889;
+    --rule: #2c4258;
+    --rule-soft: rgba(200,160,92,0.18);
+    --max-w: 880px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: var(--gold); text-decoration: none; }
+  a:hover{ text-decoration: underline; }
+  a:focus-visible, button:focus-visible{ outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .mono{ font-family: 'IBM Plex Mono', monospace; }
+
+  /* ---------- HERO ---------- */
+
+  header.hero{
+    position: relative;
+    padding: 5.5rem 1.5rem 0;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 1.4rem;
+  }
+
+  h1.name{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(2.6rem, 8vw, 5.2rem);
+    letter-spacing: -0.01em;
+    margin: 0;
+    line-height: 1.02;
+  }
+
+  h1.name em{
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold);
+  }
+
+  .title-line{
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    color: var(--paper-dim);
+    margin: 1.1rem 0 2.2rem;
+    font-weight: 400;
+  }
+
+  .contact-row{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--paper-dim);
+    padding-bottom: 2.6rem;
+  }
+  .contact-row .sep{ color: var(--rule); }
+
+  /* ---------- TICKER ---------- */
+
+  .ticker-wrap{
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker{
+    display: inline-flex;
+    animation: scroll 34s linear infinite;
+    padding: 0.85rem 0;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .ticker{ animation: none; }
+    .ticker-wrap{ overflow-x: auto; }
+  }
+
+  .ticker span{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+    padding: 0 1.6rem;
+    color: var(--paper-dim);
+    border-right: 1px solid var(--rule);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .ticker span.up{ color: var(--green); }
+  .ticker span .arrow{ font-size: 0.7rem; }
+
+  @keyframes scroll{
+    0%{ transform: translateX(0); }
+    100%{ transform: translateX(-50%); }
+  }
+
+  /* ---------- MAIN LAYOUT ---------- */
+
+  main{
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  section{
+    padding: 3.6rem 0;
+    border-bottom: 1px solid var(--rule);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  section.visible{ opacity: 1; transform: translateY(0); }
+  section:last-of-type{ border-bottom: none; }
+
+  .section-head{
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+
+  .section-label{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding-top: 0.2rem;
+  }
+
+  .section-body{ min-width: 0; }
+
+  .section-title{
+    font-family: 'Fraunces', serif;
+    font-size: 1.7rem;
+    font-weight: 500;
+    margin: 0 0 1.6rem;
+    color: var(--paper);
+  }
+
+  /* ---------- ENTRY (education / experience) ---------- */
+
+  .entry{ margin-bottom: 2rem; }
+  .entry:last-child{ margin-bottom: 0; }
+
+  .entry-row{
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+  }
+
+  .entry-org{
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--paper);
+    white-space: nowrap;
+  }
+
+  .dots{
+    flex: 1;
+    border-bottom: 1px dotted var(--rule);
+    transform: translateY(-4px);
+    min-width: 20px;
+  }
+
+  .entry-date{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--gold-dim);
+    white-space: nowrap;
+  }
+
+  .entry-sub{
+    font-style: italic;
+    color: var(--paper-dim);
+    font-size: 0.92rem;
+    margin: 0.15rem 0 0.7rem;
+  }
+
+  .entry ul{
+    margin: 0.4rem 0 0;
+    padding-left: 1.1rem;
+  }
+  .entry li{
+    margin-bottom: 0.45rem;
+    color: var(--paper);
+    font-size: 0.95rem;
+  }
+  .entry li::marker{ color: var(--gold-dim); }
+
+  .gpa-tag{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 0.15rem 0.55rem;
+    border-radius: 3px;
+    color: var(--green);
+    margin-left: 0.6rem;
+  }
+
+  .coursework{
+    margin-top: 0.8rem;
+    font-size: 0.88rem;
+    color: var(--paper-dim);
+    line-height: 1.7;
+  }
+  .coursework .k{
+    color: var(--gold);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  /* ---------- SKILLS ---------- */
+
+  .skill-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .skill-cell{
+    background: var(--panel);
+    padding: 1rem 1.1rem;
+  }
+  .skill-cell .cat{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  .skill-cell .val{ font-size: 0.92rem; color: var(--paper); }
+
+  /* ---------- PROJECTS ---------- */
+
+  .proj{
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--rule-soft);
+  }
+  .proj:first-child{ border-top: none; padding-top: 0; }
+  .proj-title{
+    font-weight: 600;
+    font-size: 0.98rem;
+    margin: 0 0 0.35rem;
+    color: var(--paper);
+  }
+  .proj-desc{
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--paper-dim);
+  }
+  .memberships{
+    margin-top: 1.4rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--gold-dim);
+  }
+
+  /* ---------- AWARDS ---------- */
+
+  .awards-list{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .awards-list li{
+    display: flex;
+    gap: 0.9rem;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--rule-soft);
+    font-size: 0.95rem;
+  }
+  .awards-list li:first-child{ border-top: none; }
+  .awards-list .mark{
+    color: var(--green);
+    font-family: 'IBM Plex Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  /* ---------- FOOTER ---------- */
+
+  footer{
+    text-align: center;
+    padding: 3rem 1.5rem 4rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--rule);
+  }
+  footer a{ color: var(--paper-dim); }
+
+  /* ---------- RESPONSIVE ---------- */
+
+  @media (max-width: 620px){
+    .section-head{ grid-template-columns: 1fr; gap: 0.5rem; }
+    .section-label{ padding-top: 0; }
+    .entry-row{ flex-wrap: wrap; }
+    .dots{ display: none; }
+    .entry-date{ order: 3; width: 100%; margin-top: 0.15rem; }
+    .contact-row{ font-size: 0.74rem; }
+  }
+
+  @media print{
+    body{ background: #fff; color: #111; }
+    .ticker-wrap{ display: none; }
+    section{ opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">Finance — Analyst Track — Class of 2027</p>
+  <h1 class="name">NATHANIEL<br><em>EDON</em></h1>
+  <p class="title-line">B.S. Finance Candidate, Case Western Reserve University</p>
+  <div class="contact-row">
+    <span>614&#8209;326&#8209;9359</span>
+    <span class="sep">/</span>
+    <a href="mailto:nathedon19@gmail.com">nathedon19@gmail.com</a>
+    <span class="sep">/</span>
+    <a href="https://linkedin.com/in/nathaniel-edon" target="_blank" rel="noopener">linkedin.com/in/nathaniel-edon</a>
+  </div>
+</header>
+
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker" id="ticker"></div>
+</div>
+
+<main>
+
+  <section id="objective">
+    <div class="section-head">
+      <span class="section-label">00 / Brief</span>
+      <div class="section-body">
+        <h2 class="section-title">Objective</h2>
+        <p style="font-size:1.02rem; color: var(--paper); max-width: 62ch;">
+          Rising fourth-year undergraduate pursuing a degree in Finance, seeking a full-time
+          opportunity as an analyst in the financial services industry.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head">
+      <span class="section-label">01 / Education</span>
+      <div class="section-body">
+
+        <div class="entry">
+          <div class="entry-row">
+            <span class="entry-org">Case Western Reserve University</span>
+            <span class="dots"></span>
+            <span class="entry-date">Expected May 2027</span>
+          </div>
+          <p class="entry-sub">Bachelor of Science in Finance &nbsp;·&nbsp; Cleveland, OH
+            <span class="gpa-tag">GPA 3.15/4.00</span>
+          </p>
+          <div class="coursework">
+            <span class="k">Coursework</span>
+            Corporate Finance, Accounting, Supply Chain Management, Investments, Financial
+            Modeling, Economics, Programming in Java, Calculus, Empirical Analysis in Finance,
+            Leading People &amp; Organizations, Statistics for Management Science
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-row">
+            <span class="entry-org">St. Charles Preparatory School</span>
+            <span class="dots"></span>
+            <span class="entry-date">Graduated May 2023</span>
+          </div>
+          <p class="entry-sub">Bexley, OH
+            <span class="gpa-tag">GPA 3.80</span>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <span class="section-label">02 / Skills</span>
+      <div class="section-body">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skill-grid">
+          <div class="skill-cell"><span class="cat">Suite</span><span class="val">Microsoft Office 365 — Excel, Word, PowerPoint</span></div>
+          <div class="skill-cell"><span class="cat">Analytics</span><span class="val">Power BI</span></div>
+          <div class="skill-cell"><span class="cat">Data</span><span class="val">SQL</span></div>
+          <div class="skill-cell"><span class="cat">Programming</span><span class="val">Python</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head">
+      <span class="section-label">03 / Experience</span>
+      <div class="section-body">
+        <h2 class="section-title">Professional Experience</h2>
+
+        <div class="entry">
+          <div class="entry-row">
+            <span class="entry-org">Schooley-Mitchell</span>
+            <span class="dots"></span>
+            <span class="entry-date">Jun 2026 — Present</span>
+          </div>
+          <p class="entry-sub">Business Optimization Specialist (Intern), Cost Reduction Consulting &nbsp;·&nbsp; Columbus, OH</p>
+          <ul>
+            <li>Conducted targeted outreach to prospective clients to generate new client leads.</li>
+            <li>Collected and organized client financial documentation to support analyst-led cost-saving evaluations.</li>
+            <li>Coordinated between clients and internal analysts to ensure accurate information transfer.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-row">
+            <span class="entry-org">Tech CORPS</span>
+            <span class="dots"></span>
+            <span class="entry-date">Summer 2021 — 2022</span>
+          </div>
+          <p class="entry-sub">Team Member &nbsp;·&nbsp; Remote</p>
+          <ul>
+            <li>Researched modern technological applications, such as machine learning and software development, to better understand infrastructures in a real-world setting.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-row">
+            <span class="entry-org">Panera Bread</span>
+            <span class="dots"></span>
+            <span class="entry-date">2021 — 2022</span>
+          </div>
+          <p class="entry-sub">Crew Member &nbsp;·&nbsp; Westerville, OH</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <span class="section-label">04 / Beyond</span>
+      <div class="section-body">
+        <h2 class="section-title">Projects &amp; Activities</h2>
+
+        <div class="proj">
+          <p class="proj-title">The Ohio State University Student Leadership Collaborative</p>
+          <p class="proj-desc">Collaborated with a student task force to research and analyze systemic academic
+            challenges; developed a strategic solution that was adopted into the school's core curriculum
+            and boosted student productivity by 20% the following year.</p>
+        </div>
+
+        <div class="proj">
+          <p class="proj-title">My Brother's Keeper Mentoring</p>
+          <p class="proj-desc">Mentored and built relationships with young students from underserved communities,
+            aiming to enrich their academic experience and prepare them for the rigors of higher education.</p>
+        </div>
+
+        <div class="proj">
+          <p class="proj-title">Student Representative</p>
+          <p class="proj-desc">Served as a liaison between the student body and staff, resulting in improvements
+            to class structures and increased communication between teachers and students. Met with
+            prospective donors to serve as a voice for the student body and relay the identity of the school.</p>
+        </div>
+
+        <div class="proj">
+          <p class="proj-title">Tech CORPS "Hackathon"</p>
+          <p class="proj-desc">Partnered with a project team to identify operational bottlenecks. Developed an
+            application and presented the final product to a governing board during a competitive
+            multi-group showcase.</p>
+        </div>
+
+        <p class="memberships">National Society of Black Engineers, Member &nbsp;·&nbsp; Student Union, Member</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="awards">
+    <div class="section-head">
+      <span class="section-label">05 / Awards</span>
+      <div class="section-body">
+        <h2 class="section-title">Awards &amp; Honors</h2>
+        <ul class="awards-list">
+          <li><span class="mark">&#9670;</span> 2025/2026 Case Western Reserve University Dean's High Honors List</li>
+          <li><span class="mark">&#9670;</span> Louis Stokes Congressional Black Caucus Foundation Scholarship</li>
+          <li><span class="mark">&#9670;</span> College Board National Merit Recognition — 32 ACT, 33 composite score</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Nathaniel Edon &nbsp;·&nbsp; Cleveland, OH &nbsp;·&nbsp; <a href="mailto:nathedon19@gmail.com">nathedon19@gmail.com</a></p>
+</footer>
+
+<script>
+  // Build ticker content from resume keywords, duplicated for seamless loop
+  const tickerItems = [
+    { t: "CORPORATE FINANCE", up: true },
+    { t: "FINANCIAL MODELING", up: true },
+    { t: "SQL", up: false },
+    { t: "POWER BI", up: true },
+    { t: "PYTHON", up: false },
+    { t: "GPA 3.15", up: true },
+    { t: "INVESTMENTS", up: true },
+    { t: "ACCOUNTING", up: false },
+    { t: "ECONOMICS", up: true },
+    { t: "32 ACT", up: true },
+    { t: "EXCEL", up: false },
+    { t: "STATISTICS", up: true }
+  ];
+
+  const ticker = document.getElementById('ticker');
+  const buildSet = () => tickerItems.map(i =>
+    `<span class="${i.up ? 'up' : ''}"><span class="arrow">${i.up ? '▲' : '▶'}</span>${i.t}</span>`
+  ).join('');
+  ticker.innerHTML = buildSet() + buildSet();
+
+  // Scroll-reveal sections
+  const sections = document.querySelectorAll('main section');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  sections.forEach(s => io.observe(s));
+</script>
+
+</body>
+</html>
